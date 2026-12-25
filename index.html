@@ -38,7 +38,7 @@
   --max:1080px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--branco);color:var(--texto);font:400 16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:hidden}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
@@ -47,11 +47,11 @@ h1,h2,h3{font-family:Oswald,Impact,sans-serif;color:var(--grafite);line-height:1
 h2{font-size:clamp(30px,6.4vw,46px);font-weight:600}
 h3{font-size:22px;font-weight:600}
 p{margin:0}
-.rotulo{font:600 12px/1.6 Montserrat,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--ouro-esc)}
-.fio{width:56px;height:2px;background:var(--ouro);border:0;margin:18px 0}
+.rotulo{font:600 13px/1.5 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ouro-esc)}
+.anatomia .rotulo,.quem .rotulo{color:var(--grafite)} /* ouro sobre creme/névoa tem pouco contraste */
 .citacao{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;color:var(--carvao)}
-section{padding:72px 0}
-.sec-head{max-width:640px;margin-bottom:36px}
+section{padding:56px 0}
+.sec-head{max-width:640px;margin-bottom:28px}
 .sec-head p{margin-top:14px;font-size:17px}
 .sec-head .rotulo{margin:0 0 10px}
 .sec-head.centro{margin-left:auto;margin-right:auto;text-align:center}
@@ -60,7 +60,7 @@ section{padding:72px 0}
 .forte{font-weight:700;color:var(--carvao)}
 
 /* botão */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:16px 30px;border-radius:999px;background:var(--carvao);color:#fff;text-decoration:none;font:600 15px/1.2 Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 12px 26px -12px rgba(45,45,45,.6);transition:transform .15s,background .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:16px 30px;border-radius:999px;background:var(--carvao);color:#fff;text-decoration:none;font:600 17px/1.2 Montserrat,sans-serif;box-shadow:0 12px 26px -12px rgba(45,45,45,.6);transition:transform .15s,background .15s}
 .btn:hover{background:#000;transform:translateY(-1px)}
 .btn svg{width:18px;height:18px;flex:none}
 .btn-bloco{width:100%}
@@ -74,99 +74,63 @@ section{padding:72px 0}
 .cta-meio{max-width:440px;margin:44px auto 0;text-align:center}
 .cta-meio .cta-preco{margin-bottom:14px;font-size:14px}
 .cta-meio .cta-preco s{color:var(--texto)}
-.cta-meio .cta-preco b{font:700 22px/1 Oswald,sans-serif;color:var(--carvao);margin-left:6px}
+.cta-meio .cta-preco b{white-space:nowrap;font:700 22px/1 Oswald,sans-serif;color:var(--carvao);margin-left:6px}
 /* preço com âncora */
 .de{font-size:15px;color:var(--texto)}
 .de s{text-decoration-thickness:1.5px;text-decoration-color:var(--alerta)}
 .tag-promo{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--creme);border:1px solid var(--taupe);font:600 11px/1.4 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ouro-esc)}
 
-/* topo */
-.topo{padding:18px 0;border-bottom:1px solid var(--nevoa);background:var(--branco)}
-.topo .wrap{display:flex;justify-content:space-between;align-items:center}
-.marca{font:600 13px/1 Montserrat,sans-serif;letter-spacing:.34em;color:var(--grafite);text-decoration:none}
-.topo a.ig{font-size:13px;color:var(--ouro-esc);text-decoration:none;font-weight:500}
+/* caminho do paciente */
+.faixa-paciente{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 16px;background:var(--creme);color:var(--carvao);font-size:14px;text-decoration:none}
+.faixa-paciente span{font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--ouro)}
 
-/* hero */
-.hero{background:linear-gradient(180deg,var(--creme) 0%,var(--branco) 100%);padding:44px 0 64px}
-.hero .wrap{display:grid;gap:30px;align-items:center;grid-template-areas:"mock" "texto" "cta"}
-.hero-texto{grid-area:texto}.mock{grid-area:mock}.hero-cta{grid-area:cta}
-.hero h1{font-size:clamp(40px,10.5vw,66px);font-weight:700}
-.hero h1 .ouro{color:var(--alerta)}
-.hero .sub{margin-top:18px;font-size:18px;max-width:520px}
-.hero .sub b{color:var(--carvao);font-weight:600}
-.selos{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.selo{padding:7px 14px;border-radius:999px;background:var(--branco);border:1px solid var(--taupe);font-size:13px;font-weight:500;color:var(--grafite)}
-.mock{position:relative;justify-self:center;width:min(58vw,250px)}
-.mock img{border-radius:10px;box-shadow:var(--sombra),0 0 0 1px rgba(0,0,0,.04);transform:rotate(-2.5deg)}
-.mock::before{content:"";position:absolute;inset:6% -6% -4% 10%;background:var(--nevoa);border-radius:14px;transform:rotate(4deg);z-index:-1}
-.preco-linha{display:flex;align-items:baseline;gap:12px;margin:0 0 18px}
-.preco{font:700 44px/1 Oswald,sans-serif;color:var(--carvao)}
-.preco small{font-size:22px;vertical-align:top;margin-right:2px}
-.preco-nota{font-size:14px}
-.hero-cta{max-width:440px}
-/* autora no topo, como na capa do guia */
-.autoria{margin-bottom:18px;padding-left:14px;border-left:3px solid var(--ouro)}
-.autoria b{display:block;font:600 17px/1.2 Oswald,sans-serif;color:var(--carvao);letter-spacing:.02em}
-.autoria span{font-size:13px;line-height:1.35;color:var(--texto)}
-.capa-mari{grid-area:mock;position:relative;justify-self:center;width:min(78vw,300px);margin:6px 0 34px}
-.capa-mari .circ{border-radius:50%;overflow:hidden;aspect-ratio:1;border:6px solid var(--branco);box-shadow:0 0 0 2px var(--ouro),var(--sombra)}
+/* topo */
+.topo{padding:8px 0;border-bottom:1px solid var(--nevoa);background:var(--branco)}
+.topo .wrap{display:flex;justify-content:space-between;align-items:center}
+.logo img{height:44px;width:auto;margin-left:-8px}
+.marca{font:600 13px/1 Montserrat,sans-serif;letter-spacing:.34em}
+.topo a.ig{display:flex;align-items:center;min-height:44px;font-size:13px;color:var(--ouro-esc);text-decoration:none;font-weight:500}
+
+/* hero: no celular, título e botão cabem na primeira tela */
+.hero{padding:16px 0 48px}
+.hero .wrap{display:grid;grid-template-columns:auto 1fr;column-gap:20px;align-items:center;grid-template-areas:"foto autoria" "texto texto" "cta cta" "selos selos"}
+.capa-mari{grid-area:foto;position:relative;width:112px;margin:0 0 8px 22px}
+.capa-mari .circ{border-radius:50%;overflow:hidden;aspect-ratio:1;box-shadow:0 0 0 3px var(--branco),0 0 0 5px var(--ouro)}
 .capa-mari .circ img{width:100%;height:100%;object-fit:cover}
-.capa-mari .livro{position:absolute;width:40%;left:-12%;bottom:-14%;border-radius:6px;box-shadow:var(--sombra),0 0 0 1px rgba(0,0,0,.05);transform:rotate(-6deg)}
-.capa-mari .mari-nome{position:absolute;right:-4%;bottom:2%;padding:9px 16px;border-radius:999px;background:var(--carvao);color:#fff;font:500 12px/1.3 Montserrat,sans-serif;letter-spacing:.06em;white-space:nowrap;box-shadow:var(--sombra)}
-.capa-mari .mari-nome b{font-weight:600;color:var(--taupe)}
+.capa-mari .livro{position:absolute;width:44%;left:-20%;bottom:-6%;border-radius:4px;box-shadow:0 8px 18px -8px rgba(45,45,45,.5),0 0 0 1px rgba(0,0,0,.06);transform:rotate(-6deg)}
+.autoria{grid-area:autoria;font-size:13.5px;line-height:1.45}
+.autoria b{display:block;margin-bottom:3px;font:600 20px/1.2 Oswald,sans-serif;color:var(--carvao)}
+.autoria span{display:block}
+.hero-texto{grid-area:texto;margin-top:14px}
+.hero h1{font-size:clamp(35px,9.6vw,44px);line-height:1.1}
+.h1-a,.h1-b{display:block}
+.h1-a{font-weight:300;color:var(--grafite)}
+.h1-b{font-weight:700;color:var(--carvao)}
+.hero .sub{margin-top:12px;font-size:16px;line-height:1.5;max-width:520px}
+.hero .sub b{color:var(--carvao);font-weight:600}
+.hero-cta{grid-area:cta;margin-top:14px;max-width:440px}
+.preco-linha{display:flex;align-items:baseline;gap:12px;margin:0 0 12px}
+.preco{font:700 44px/1 Oswald,sans-serif;color:var(--carvao)}
+.preco small{font-size:.5em;margin-right:4px}
+.preco-nota{font-size:14px}
+.selos{grid-area:selos;display:flex;flex-wrap:wrap;gap:6px 18px;margin:26px 0 0;padding:16px 0 0;border-top:1px solid var(--nevoa);list-style:none;font-size:14px;font-weight:500;color:var(--grafite)}
 
 /* dor */
 .dor{background:var(--branco)}
-.dor-grid{display:grid;gap:14px}
-.dor-item{display:flex;gap:14px;align-items:flex-start;padding:18px 20px;border-radius:var(--raio);background:var(--creme)}
-.dor-item svg{flex:none;width:22px;height:22px;color:var(--alerta);margin-top:2px}
-.dor-item p{color:var(--grafite)}
 /* balões de pensamento */
-.baloes{display:grid;gap:14px;margin-top:8px}
-.balao{position:relative;padding:16px 20px;border-radius:22px;background:var(--creme);border:1px solid rgba(200,180,154,.55);color:var(--carvao);font-weight:500;font-size:15.5px;line-height:1.45;box-shadow:0 10px 24px -18px rgba(45,45,45,.45)}
-.balao::before,.balao::after{content:"";position:absolute;border-radius:50%;background:var(--creme);border:1px solid rgba(200,180,154,.55)}
-.balao::before{width:14px;height:14px;bottom:-11px;left:30px}
-.balao::after{width:8px;height:8px;bottom:-22px;left:22px}
-.balao:nth-child(even)::before{left:auto;right:30px}
-.balao:nth-child(even)::after{left:auto;right:22px}
-.balao.destaque{background:var(--carvao);color:#fff;border-color:var(--carvao);font:600 19px/1.3 Oswald,sans-serif;letter-spacing:.02em}
-.balao.destaque::before,.balao.destaque::after{background:var(--carvao);border-color:var(--carvao)}
+.baloes{display:grid;gap:12px}
+.balao{padding:15px 20px;border-radius:22px 22px 22px 5px;background:var(--creme);color:var(--carvao);font-weight:500;font-size:15.5px;line-height:1.45;justify-self:start}
+.balao:nth-child(even){border-radius:22px 22px 5px 22px;justify-self:end}
+.balao.destaque{background:var(--carvao);color:#fff;font:600 21px/1.3 Oswald,sans-serif}
 .baloes-fecho{margin-top:34px;font-size:17px;color:var(--grafite)}
 .baloes-fecho b{color:var(--carvao)}
 .virada{margin-top:36px;font-size:clamp(26px,5.6vw,36px);line-height:1.25;max-width:720px}
 .virada b{font-style:normal;font-family:Oswald,sans-serif;font-weight:600;color:var(--ouro-esc)}
 
-/* antes × depois */
-.compara{background:var(--creme)}
-.compara-grid{display:grid;gap:16px}
-.col{padding:26px 22px;border-radius:var(--raio);background:var(--branco)}
-.col h3{display:flex;align-items:center;gap:10px;font-size:21px;margin-bottom:16px}
-.col h3 .ic{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;flex:none}
-.col h3 .ic svg{width:16px;height:16px}
-.col.sem h3 .ic{background:rgba(184,112,112,.14);color:var(--alerta)}
-.col.com{background:var(--carvao)}
-.col.com h3{color:#fff}
-.col.com h3 .ic{background:rgba(94,140,106,.25);color:#9CCBA8}
-.col ul{list-style:none;margin:0;padding:0;display:grid;gap:13px}
-.col li{display:flex;gap:10px;font-size:15px;line-height:1.5}
-.col li svg{flex:none;width:17px;height:17px;margin-top:3px}
-.col.sem li{color:var(--grafite)}
-.col.sem li svg{color:var(--alerta)}
-.col.com li{color:#E6E2DC}
-.col.com li svg{color:#9CCBA8}
-
-/* cards com ícone */
-.ic-grid{display:grid;gap:12px;margin-top:16px}
-.ic-card{display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:var(--raio);background:var(--branco);border:1px solid var(--nevoa)}
-.ic-card .ico{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--creme);color:var(--ouro-esc);flex:none}
-.ic-card .ico svg{width:21px;height:21px}
-.ic-card b{display:block;color:var(--carvao);font-weight:600;font-size:15.5px}
-.ic-card span{font-size:14px}
-
 /* números */
 .numeros{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px}
 .numero{padding:16px 10px;border-radius:var(--raio);background:var(--creme);text-align:center}
-.numero b{display:block;font:700 clamp(28px,7vw,38px)/1 Oswald,sans-serif;color:var(--carvao)}
+.numero b{display:block;white-space:nowrap;font:700 clamp(23px,6.4vw,38px)/1 Oswald,sans-serif;color:var(--carvao)}
 .numero span{display:block;margin-top:6px;font-size:12px;line-height:1.35;color:var(--texto)}
 
 /* anatomia */
@@ -176,38 +140,37 @@ section{padding:72px 0}
 .anat-img img{border-radius:10px;box-shadow:var(--sombra)}
 .anat-lista{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .anat-lista li{display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start}
-.num{width:34px;height:34px;border-radius:50%;background:var(--ouro);color:#fff;font:600 15px/34px Oswald,sans-serif;text-align:center}
+.num{width:34px;height:34px;border-radius:50%;background:var(--ouro);color:var(--carvao);font:600 15px/34px Oswald,sans-serif;text-align:center}
 .anat-lista b{display:block;color:var(--carvao);font-weight:600}
 .anat-lista span{font-size:15px}
 
 /* conteúdo */
-.secoes{display:grid;gap:12px;counter-reset:s}
-.secao{display:grid;grid-template-columns:52px 1fr;gap:16px;padding:18px 20px;border:1px solid var(--nevoa);border-radius:var(--raio);background:var(--branco)}
-.secao .n{font:700 34px/1 Oswald,sans-serif;color:var(--cor,var(--ouro))}
+.secoes{display:grid}
+.secao{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:baseline;padding:14px 0;border-top:1px solid var(--cinza)}
+.secao .n{font:700 28px/1 Oswald,sans-serif;color:var(--cor,var(--ouro))}
 .secao h3{font-size:19px}
-.secao p{font-size:14px;margin-top:4px}
-.extras{margin-top:28px;padding:26px 24px;border-radius:var(--raio);background:var(--creme)}
-.extras ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
-.extras li{display:flex;gap:10px;color:var(--grafite)}
-.extras li svg{flex:none;width:18px;height:18px;color:var(--ouro-esc);margin-top:3px}
+.secao p{font-size:14.5px;margin-top:4px}
+.extras{margin-top:32px;padding:26px 24px;border-radius:var(--raio);background:var(--creme)}
+.extras dl{margin:16px 0 0;display:grid;gap:14px}
+.extras dt{font-weight:600;color:var(--carvao)}
+.extras dd{margin:0;font-size:14.5px;color:var(--grafite)}
 
 /* prévia */
-.previa{background:var(--branco);padding-bottom:56px}
+.outras{margin-top:44px}
+.outras .dica-arraste{margin:6px 0 10px}
 .carrossel{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 20px 26px;margin:0 -20px;scrollbar-width:none}
 .carrossel::-webkit-scrollbar{display:none}
 .carrossel figure{flex:0 0 min(70vw,300px);margin:0;scroll-snap-align:center}
 .carrossel img{border-radius:10px;box-shadow:0 12px 28px -14px rgba(45,45,45,.4);border:1px solid var(--nevoa);cursor:zoom-in}
 .carrossel figcaption{margin-top:12px;font-size:13px;text-align:center}
-.dica-arraste{font-size:13px;color:var(--ouro-esc);display:flex;align-items:center;gap:6px}
+.dica-arraste{font-size:14px}
 
 /* para quem */
 .quem{background:var(--creme)}
-.quem-grid{display:grid;gap:14px}
-.card{padding:24px;border-radius:var(--raio);background:var(--branco)}
-.card .ico{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--creme);color:var(--ouro-esc);margin-bottom:14px}
-.card .ico svg{width:22px;height:22px}
-.card h3{font-size:20px;margin-bottom:8px}
-.card p{font-size:15px}
+.quem-grid{display:grid;gap:18px}
+.card{padding-top:14px;border-top:2px solid var(--ouro)}
+.card h3{font-size:20px;margin-bottom:4px}
+.card p{font-size:15px;color:var(--grafite)}
 .aviso{margin-top:22px;font-size:14px;padding:16px 18px;border-left:3px solid var(--ouro);background:rgba(255,255,255,.6);border-radius:0 12px 12px 0}
 
 /* autora */
@@ -218,7 +181,7 @@ section{padding:72px 0}
 .autora-foto .tag b{display:block;font:600 18px/1.1 Oswald,sans-serif;color:var(--carvao)}
 .autora-texto p{margin-top:14px}
 .autora-texto .citacao{font-size:26px;line-height:1.3;margin-top:24px}
-.assin{margin-top:18px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ouro-esc);font-weight:600}
+.assin{margin-top:18px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ouro-esc);font-weight:600}
 
 /* oferta */
 .oferta{background:var(--nevoa)}
@@ -264,19 +227,20 @@ footer .legal{font-size:12px;color:#9a9a98;max-width:720px}
 .zoom img{max-height:92vh;width:auto;height:auto;border-radius:8px}
 
 @media (min-width:860px){
-  section{padding:96px 0}
-  .hero{padding:64px 0 88px}
-  .hero .wrap{grid-template-columns:1.1fr .9fr;grid-template-areas:"texto mock" "cta mock";row-gap:0}
-  .hero-texto{align-self:end}.hero-cta{align-self:start;padding-top:28px}
-  .mock{width:380px}
-  .capa-mari{width:400px;margin:0}
-  .dor-grid{grid-template-columns:1fr 1fr}
-  .baloes{grid-template-columns:1fr 1fr;gap:26px 22px}
-  .balao:nth-child(4n+2),.balao:nth-child(4n+3){transform:translateY(14px)}
-  .compara-grid{grid-template-columns:1fr 1fr}
-  .ic-grid{grid-template-columns:1fr 1fr}
+  section{padding:80px 0}
+  .hero{padding:56px 0 72px}
+  .hero .wrap{grid-template-columns:1.1fr .9fr;column-gap:56px;grid-template-areas:"autoria foto" "texto foto" "cta foto" "selos foto"}
+  .hero h1{font-size:60px}
+  .hero .sub{font-size:18px}
+  .hero-texto{margin-top:22px}.hero-cta{margin-top:26px}
+  .capa-mari{width:360px;margin:0;justify-self:center}
+  .capa-mari .circ{box-shadow:0 0 0 6px var(--branco),0 0 0 8px var(--ouro)}
+  .logo img{height:54px}
+  .baloes{max-width:820px}
+  .carrossel figure{flex-basis:240px}
+  .extras dl{grid-template-columns:repeat(3,1fr);gap:22px 28px}
   .anat-grid{grid-template-columns:.9fr 1.1fr}
-  .secoes{grid-template-columns:1fr 1fr}
+  .secoes{grid-template-columns:1fr 1fr;column-gap:48px}
   .quem-grid{grid-template-columns:repeat(3,1fr)}
   .autora .wrap{grid-template-columns:.85fr 1.15fr}
   .barra{display:none}
@@ -284,18 +248,7 @@ footer .legal{font-size:12px;color:#9a9a98;max-width:720px}
   .carrossel{margin:0;padding:8px 0 26px}
 }
 
-/* ===== efeitos ao rolar (só com JS ativo e sem "reduzir movimento") ===== */
-.fx .dor{overflow-x:clip}
-.fx .rv{opacity:0;translate:0 26px;transition:opacity .5s cubic-bezier(.22,1,.36,1) var(--d,0s),translate .5s cubic-bezier(.22,1,.36,1) var(--d,0s)}
-.fx .balao.rv{translate:-34px 0}
-.fx .balao.rv:nth-child(even){translate:34px 0}
-.fx .rv.in{opacity:1;translate:0 0}
-.fx .col.com{scale:.97;transition:scale .5s cubic-bezier(.22,1,.36,1)}
-.fx .col.com.in{scale:1}
-.fx .col.com li{opacity:0;translate:-10px 0;transition:opacity .4s ease var(--d,0s),translate .4s cubic-bezier(.22,1,.36,1) var(--d,0s)}
-.fx .col.com.in li{opacity:1;translate:0 0}
-.fx .virada .w{opacity:.18;transition:opacity .25s linear}
-.fx .virada .w.on{opacity:1}
+/* perguntas abrem e fecham suave */
 summary::after{content:"+";transition:rotate .3s cubic-bezier(.22,1,.36,1)}
 details[open] summary::after{content:"+";rotate:45deg}
 details{overflow:hidden}
@@ -304,9 +257,12 @@ details.fechando summary::after{rotate:0deg}
 </head>
 <body>
 
+<!-- caminho do paciente: quando houver o número, trocar o href por https://wa.me/55DDDNUMERO (aqui e na última pergunta) -->
+<a class="faixa-paciente" href="https://instagram.com/mariveras.enf" target="_blank" rel="noopener">É paciente ou familiar? <span>Fale com a Mari</span></a>
+
 <header class="topo">
   <div class="wrap">
-    <a class="marca" href="#">MARI VÉRAS</a>
+    <a class="logo" href="#"><img src="img/logo-mari-veras.svg" width="479" height="150" alt="Mari Véras, enfermeira dermatológica"></a>
     <a class="ig" href="https://instagram.com/mariveras.enf" target="_blank" rel="noopener">@mariveras.enf</a>
   </div>
 </header>
@@ -316,20 +272,14 @@ details.fechando summary::after{rotate:0deg}
 <!-- HERO -->
 <section class="hero" id="topo">
   <div class="wrap">
+    <div class="capa-mari">
+      <div class="circ"><img src="img/mari-capa.jpg" width="640" height="640" alt="Enf. Mari Véras, enfermeira dermatológica, segurando simuladores de feridas"></div>
+      <img class="livro" src="img/pag-01.jpg" width="702" height="992" alt="Capa do Guia de Bolso Coberturas para Feridas">
+    </div>
+    <p class="autoria"><b>Enf. Mari Véras</b><span>Enfermeira dermatológica</span><span>COREN-PE 528.268</span></p>
     <div class="hero-texto">
-      <div class="autoria">
-        <div><b>Enf. Mari Véras</b><span>Enfermeira dermatológica · COREN-PE 528.268</span></div>
-      </div>
-      <p class="rotulo">Guia de bolso · PDF</p>
-      <hr class="fio">
-      <h1>Cobertura não cura ferida.<br><span class="ouro">Mas a errada atrapalha.</span></h1>
-      <p class="sub">As <b>29 coberturas</b> que você encontra no dia a dia, uma por página: <b>o que usar, quando usar e quando não usar.</b> Para abrir no celular, bater o olho e decidir.</p>
-      <div class="selos">
-        <span class="selo">29 produtos</span>
-        <span class="selo">8 seções</span>
-        <span class="selo">51 páginas</span>
-        <span class="selo">Diretrizes 2023–2026</span>
-      </div>
+      <h1><span class="h1-a">Cobertura não cura ferida.</span> <span class="h1-b">Mas a errada atrapalha.</span></h1>
+      <p class="sub">Guia de bolso em PDF com <b>29 coberturas</b>, uma por página: o que usar, quando usar e quando não usar.</p>
     </div>
     <div class="hero-cta">
         <p class="de">De <s>R$ 97,00</s> por</p>
@@ -347,11 +297,12 @@ details.fechando summary::after{rotate:0deg}
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>7 dias de garantia</li>
         </ul>
     </div>
-    <div class="capa-mari">
-      <div class="circ"><img src="img/mari-capa.jpg" width="640" height="640" alt="Enf. Mari Véras, enfermeira dermatológica, segurando simuladores de feridas"></div>
-      <img class="livro" src="img/pag-01.jpg" width="702" height="992" alt="Capa do Guia de Bolso Coberturas para Feridas">
-      <p class="mari-nome">por <b>Enf. Mari Véras</b></p>
-    </div>
+    <ul class="selos">
+      <li>29 produtos</li>
+      <li>8 seções</li>
+      <li>51 páginas</li>
+      <li>Diretrizes 2023–2026</li>
+    </ul>
   </div>
 </section>
 
@@ -378,48 +329,7 @@ details.fechando summary::after{rotate:0deg}
   </div>
 </section>
 
-<!-- ANTES × DEPOIS -->
-<section class="compara">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="rotulo">O que muda no seu curativo</p>
-      <h2><span class="leve">Do achismo</span> <span class="forte">à escolha com critério</span></h2>
-    </div>
-    <div class="compara-grid">
-      <div class="col sem">
-        <h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>Sem o guia</h3>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Escolhe a cobertura pelo que tem no armário do setor.</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Troca de produto quando a ferida estagna, sem saber por quê.</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Associa produtos que se anulam sem perceber.</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Procura bula e Google no meio do plantão.</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Fica insegura para justificar a escolha para a equipe.</li>
-        </ul>
-      </div>
-      <div class="col com">
-        <h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>Com o guia</h3>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Olha o tecido, o exsudato e a borda antes de escolher.</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Sabe quando usar e quando não usar cada um dos 29 produtos.</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Confere o “combina × não combina” antes de associar.</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Acha a resposta no celular, em segundos, uma página por produto.</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Tem a fonte citada em cada página para embasar a conduta.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="cta-meio">
-      <p class="cta-preco">De <s>R$ 97,00</s> por <b>R$ 47,90</b></p>
-      <a class="btn btn-bloco js-checkout" href="https://pay.kiwify.com.br/6tpHIBF">Quero meu guia <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <ul class="confianca">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Pagamento seguro</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>PDF no seu e-mail</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>7 dias de garantia</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- ANATOMIA DA PÁGINA -->
+<!-- POR DENTRO: página explicada + prévia -->
 <section class="anatomia">
   <div class="wrap anat-grid">
     <div class="anat-img">
@@ -441,6 +351,27 @@ details.fechando summary::after{rotate:0deg}
       </ol>
     </div>
   </div>
+  <div class="wrap outras">
+    <h3>Veja outras páginas do guia</h3>
+    <p class="dica-arraste">Arraste para o lado. Toque para ampliar.</p>
+    <div class="carrossel">
+      <figure><img src="img/pag-03.jpg" width="702" height="992" alt="Sumário do guia" loading="lazy"><figcaption>Sumário</figcaption></figure>
+      <figure><img src="img/pag-04.jpg" width="702" height="992" alt="Página: olhe primeiro, escolha depois" loading="lazy"><figcaption>Os 6 olhares</figcaption></figure>
+      <figure><img src="img/pag-06.jpg" width="702" height="992" alt="Página: escolha rápida pelo tecido" loading="lazy"><figcaption>Escolha rápida pelo tecido</figcaption></figure>
+      <figure><img src="img/pag-07.jpg" width="702" height="992" alt="Página: escolha rápida pelo exsudato" loading="lazy"><figcaption>Escolha rápida pelo exsudato</figcaption></figure>
+      <figure><img src="img/pag-46.jpg" width="702" height="992" alt="Página: combina e não combina" loading="lazy"><figcaption>Combina × não combina</figcaption></figure>
+      <figure><img src="img/pag-47.jpg" width="702" height="992" alt="Página: sinais de alarme" loading="lazy"><figcaption>Sinais de alarme</figcaption></figure>
+    </div>
+    <div class="cta-meio">
+      <p class="cta-preco">De <s>R$ 97,00</s> por <b>R$ 47,90</b></p>
+      <a class="btn btn-bloco js-checkout" href="https://pay.kiwify.com.br/6tpHIBF">Quero meu guia <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <ul class="confianca">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Pagamento seguro</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>PDF no seu e-mail</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>7 dias de garantia</li>
+      </ul>
+    </div>
+  </div>
 </section>
 
 <!-- O QUE TEM DENTRO -->
@@ -456,48 +387,20 @@ details.fechando summary::after{rotate:0deg}
       <div class="secao" style="--cor:#2E9C8C"><span class="n">3</span><div><h3>Controlar o exsudato</h3><p>Alginato de cálcio · Hidrofibra · Espuma · Hidrocoloide</p></div></div>
       <div class="secao" style="--cor:#C2504F"><span class="n">4</span><div><h3>Infecção e biofilme</h3><p>Prata · Carvão ativado · PHMB · DACC · Sulfadiazina de prata</p></div></div>
       <div class="secao" style="--cor:#7E62A8"><span class="n">5</span><div><h3>Proteger o leito e estimular</h3><p>Não aderentes · Membrana polimérica · Ácido hialurônico · Filme · TLC-NOSF</p></div></div>
-      <div class="secao" style="--cor:#C97A5E"><span class="n">6</span><div><h3>Pele ao redor e prevenção</h3><p>Creme barreira · Película protetora · AGE · Ureia 10% · Espuma profilática</p></div></div>
+      <div class="secao" style="--cor:#C97A5E"><span class="n">6</span><div><h3>Pele ao redor e prevenção</h3><p>Creme barreira · Película protetora · Removedor de adesivo · AGE · Ureia 10% · Espuma profilática</p></div></div>
       <div class="secao" style="--cor:#2F5A8C"><span class="n">7</span><div><h3>Compressão e fixação</h3><p>Bota de Unna · Bandagens de compressão · Fixação</p></div></div>
       <div class="secao" style="--cor:#6D8F3E"><span class="n">8</span><div><h3>Além da cobertura</h3><p>Laser, TPN, hiperbárica, PRP, ozônio</p></div></div>
     </div>
     <div class="extras">
-      <p class="rotulo">E você ainda recebe</p>
-      <div class="ic-grid">
-        <div class="ic-card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><div><b>Os 6 olhares</b><span>O que avaliar antes de escolher qualquer cobertura.</span></div></div>
-        <div class="ic-card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><div><b>Escolha rápida</b><span>Pelo tipo de tecido e pela quantidade de exsudato.</span></div></div>
-        <div class="ic-card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="5"/><circle cx="16" cy="12" r="5"/></svg></span><div><b>Combina × não combina</b><span>As associações que anulam o tratamento.</span></div></div>
-        <div class="ic-card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span><div><b>Sinais de alarme</b><span>Quando não é caso de curativo e precisa encaminhar.</span></div></div>
-        <div class="ic-card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><div><b>Glossário e referências</b><span>Fontes citadas em cada página para você conferir.</span></div></div>
-        <div class="ic-card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span><div><b>Tamanho de bolso (A6)</b><span>Feito para abrir no celular. Se preferir, imprima.</span></div></div>
-      </div>
-    </div>
-    <div class="cta-meio">
-      <p class="cta-preco">De <s>R$ 97,00</s> por <b>R$ 47,90</b></p>
-      <a class="btn btn-bloco js-checkout" href="https://pay.kiwify.com.br/6tpHIBF">Quero meu guia <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <ul class="confianca">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Pagamento seguro</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>PDF no seu e-mail</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>7 dias de garantia</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- PRÉVIA -->
-<section class="previa">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="rotulo">Por dentro</p>
-      <h2><span class="leve">Dá uma olhada</span> <span class="forte">nas páginas</span></h2>
-      <p class="dica-arraste">Arraste para o lado e toque para ampliar →</p>
-    </div>
-    <div class="carrossel">
-      <figure><img src="img/pag-03.jpg" width="702" height="992" alt="Sumário do guia" loading="lazy"><figcaption>Sumário</figcaption></figure>
-      <figure><img src="img/pag-04.jpg" width="702" height="992" alt="Página: olhe primeiro, escolha depois" loading="lazy"><figcaption>Os 6 olhares</figcaption></figure>
-      <figure><img src="img/pag-06.jpg" width="702" height="992" alt="Página: escolha rápida pelo tecido" loading="lazy"><figcaption>Escolha rápida pelo tecido</figcaption></figure>
-      <figure><img src="img/pag-07.jpg" width="702" height="992" alt="Página: escolha rápida pelo exsudato" loading="lazy"><figcaption>Escolha rápida pelo exsudato</figcaption></figure>
-      <figure><img src="img/pag-46.jpg" width="702" height="992" alt="Página: combina e não combina" loading="lazy"><figcaption>Combina × não combina</figcaption></figure>
-      <figure><img src="img/pag-47.jpg" width="702" height="992" alt="Página: sinais de alarme" loading="lazy"><figcaption>Sinais de alarme</figcaption></figure>
+      <h3>E você ainda recebe</h3>
+      <dl>
+        <div><dt>Os 6 olhares</dt><dd>O que avaliar antes de escolher qualquer cobertura.</dd></div>
+        <div><dt>Escolha rápida</dt><dd>Pelo tipo de tecido e pela quantidade de exsudato.</dd></div>
+        <div><dt>Combina × não combina</dt><dd>As associações que anulam o tratamento.</dd></div>
+        <div><dt>Sinais de alarme</dt><dd>Quando não é caso de curativo e precisa encaminhar.</dd></div>
+        <div><dt>Glossário e referências</dt><dd>Fontes citadas em cada página para você conferir.</dd></div>
+        <div><dt>Tamanho de bolso (A6)</dt><dd>Feito para abrir no celular. Se preferir, imprima.</dd></div>
+      </dl>
     </div>
   </div>
 </section>
@@ -510,20 +413,11 @@ details.fechando summary::after{rotate:0deg}
       <h2><span class="leve">Feito para quem</span> <span class="forte">faz curativo de verdade</span></h2>
     </div>
     <div class="quem-grid">
-      <div class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v4h4v6h-4v4H9v-4H5V7h4z"/></svg></span><h3>Enfermeiros</h3><p>Que avaliam, indicam e prescrevem coberturas e querem uma consulta rápida, com base em diretrizes atuais.</p></div>
-      <div class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8a8 8 0 0 0 16 0v-2a2 2 0 0 0-4 0"/></svg></span><h3>Técnicos de enfermagem</h3><p>Que executam o curativo e querem entender o porquê de cada produto, para observar e avisar quando algo muda.</p></div>
-      <div class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span><h3>Estudantes</h3><p>Que estão chegando no estágio e precisam reconhecer cada cobertura e saber para que ela serve.</p></div>
+      <div class="card"><h3>Enfermeiros</h3><p>Que avaliam, indicam e prescrevem coberturas e querem uma consulta rápida, com base em diretrizes atuais.</p></div>
+      <div class="card"><h3>Técnicos de enfermagem</h3><p>Que executam o curativo e querem entender o porquê de cada produto, para observar e avisar quando algo muda.</p></div>
+      <div class="card"><h3>Estudantes</h3><p>Que estão chegando no estágio e precisam reconhecer cada cobertura e saber para que ela serve.</p></div>
     </div>
     <p class="aviso">O guia apoia a decisão, não substitui a avaliação do paciente nem a bula do produto. Indicar e prescrever coberturas é atribuição do enfermeiro; técnicos e auxiliares executam conforme prescrição e sob supervisão.</p>
-    <div class="cta-meio">
-      <p class="cta-preco">De <s>R$ 97,00</s> por <b>R$ 47,90</b></p>
-      <a class="btn btn-bloco js-checkout" href="https://pay.kiwify.com.br/6tpHIBF">Quero meu guia <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <ul class="confianca">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Pagamento seguro</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>PDF no seu e-mail</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>7 dias de garantia</li>
-      </ul>
-    </div>
   </div>
 </section>
 
@@ -538,9 +432,9 @@ details.fechando summary::after{rotate:0deg}
       <p>Sou enfermeira dermatológica, formada pela UFCG em 2017. Passei por UTI adulto, UTI pediátrica e gestão hospitalar antes de escolher as feridas.</p>
       <p>Hoje atendo feridas complexas de membros inferiores, com foco em pé diabético, no Sertão do Pajeú (PE). Este guia reúne o que eu consulto no dia a dia, organizado do jeito que eu gostaria de ter tido quando comecei.</p>
       <div class="numeros">
-        <div class="numero"><b class="js-conta" data-alvo="10.8" data-dec="1" data-suf=" mil">10,8 mil</b><span>pessoas me acompanham no Instagram</span></div>
-        <div class="numero"><b class="js-conta" data-alvo="29">29</b><span>coberturas explicadas no guia</span></div>
-        <div class="numero"><b class="js-conta" data-alvo="51">51</b><span>páginas de consulta rápida</span></div>
+        <div class="numero"><b>10,8 mil</b><span>pessoas me acompanham no Instagram</span></div>
+        <div class="numero"><b>29</b><span>coberturas explicadas no guia</span></div>
+        <div class="numero"><b>51</b><span>páginas de consulta rápida</span></div>
       </div>
       <p class="citacao">“As bordas sempre revelam o que tá errado na lesão.”</p>
       <p class="assin">Enf. Mari Véras · Enfermeira Dermatológica · COREN-PE 528.268</p>
@@ -594,7 +488,7 @@ details.fechando summary::after{rotate:0deg}
       <details><summary>Serve para técnico de enfermagem?</summary><p>Serve para entender cada produto e reconhecer o que está sendo usado. A indicação e a prescrição da cobertura continuam sendo do enfermeiro, e o técnico executa sob supervisão.</p></details>
       <details><summary>Alguma marca patrocinou o guia?</summary><p>Não. Os nomes comerciais aparecem só como exemplo para você reconhecer o produto. Nenhuma empresa patrocinou o material.</p></details>
       <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia pela Kiwify. Se não fizer sentido para você, pede o reembolso dentro desse prazo.</p></details>
-      <details><summary>Sou paciente ou familiar. O guia é para mim?</summary><p>O guia foi escrito para profissionais. Se você está cuidando de uma ferida, o melhor caminho é conversar com a Mari pelo Instagram <a href="https://instagram.com/mariveras.enf" target="_blank" rel="noopener">@mariveras.enf</a> e agendar uma avaliação.</p></details>
+      <details><summary>Sou paciente ou familiar. O guia é para mim?</summary><p>O guia foi escrito para profissionais. Se você está cuidando de uma ferida, o melhor caminho é <a href="https://instagram.com/mariveras.enf" target="_blank" rel="noopener">falar com a Mari</a> e agendar uma avaliação.</p></details>
     </div>
     <div class="cta-meio">
       <p class="cta-preco">Seu guia está a um clique. De <s>R$ 97,00</s> por <b>R$ 47,90</b></p>
@@ -649,62 +543,7 @@ details.fechando summary::after{rotate:0deg}
     new IntersectionObserver(function(e){ heroFora = !e[0].isIntersecting; upd(); }).observe(hero);
     new IntersectionObserver(function(e){ ofertaVisivel = e[0].isIntersecting; upd(); }).observe(oferta);
   }
-  // números sobem quando aparecem na tela
-  var nums = document.querySelectorAll('.js-conta');
-  function fmt(v, d){ return v.toFixed(d).replace('.', ','); }
-  function anima(el){
-    var alvo = parseFloat(el.dataset.alvo), d = +(el.dataset.dec || 0), suf = el.dataset.suf || '', t0 = null;
-    function passo(t){ if (!t0) t0 = t; var p = Math.min((t - t0) / 1200, 1), e = 1 - Math.pow(1 - p, 3);
-      el.textContent = fmt(alvo * e, d) + suf; if (p < 1) requestAnimationFrame(passo); }
-    requestAnimationFrame(passo);
-  }
-  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ anima(e.target); io.unobserve(e.target); } }); }, {threshold:.6});
-    nums.forEach(function(n){ io.observe(n); });
-  }
-
-  // ===== efeitos visuais =====
-  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-    document.documentElement.classList.add('fx');
-    var grupos = ['.sec-head','.balao','.baloes-fecho','.col.sem','.anat-lista li','.secao','.ic-card','.quem-grid .card','.autora-foto','.autora-texto','.caixa','.faq-lista details'];
-    var alvos = [];
-    grupos.forEach(function(sel){
-      var irmaos = {};
-      document.querySelectorAll(sel).forEach(function(el){
-        var pai = el.parentNode, i = irmaos[pai.__k || (pai.__k = Math.random())] = (irmaos[pai.__k] || 0) + 1;
-        el.classList.add('rv'); el.style.setProperty('--d', Math.min(i - 1, 7) * 0.08 + 's'); alvos.push(el);
-      });
-    });
-    var com = document.querySelector('.col.com');
-    if (com){ com.querySelectorAll('li').forEach(function(li, i){ li.style.setProperty('--d', 0.25 + i * 0.12 + 's'); }); alvos.push(com); }
-    var ioFx = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); ioFx.unobserve(e.target); } }); }, {threshold:.15, rootMargin:'0px 0px -8% 0px'});
-    alvos.forEach(function(el){ ioFx.observe(el); });
-    // frase da virada acende palavra por palavra conforme a rolagem
-    var vir = document.querySelector('.virada');
-    if (vir){
-      (function quebra(no){
-        Array.prototype.slice.call(no.childNodes).forEach(function(n){
-          if (n.nodeType === 3){
-            var f = document.createDocumentFragment();
-            n.textContent.split(/(\s+)/).forEach(function(p){
-              if (!p) return;
-              if (/^\s+$/.test(p)) f.appendChild(document.createTextNode(p));
-              else { var sp = document.createElement('span'); sp.className = 'w'; sp.textContent = p; f.appendChild(sp); }
-            });
-            no.replaceChild(f, n);
-          } else if (n.nodeType === 1) quebra(n);
-        });
-      })(vir);
-      var ws = vir.querySelectorAll('.w'), pend = false;
-      function acende(){
-        pend = false;
-        var r = vir.getBoundingClientRect(), h = innerHeight;
-        var p = Math.min(Math.max((h * 0.85 - r.top) / (h * 0.45), 0), 1), n = Math.round(p * ws.length);
-        ws.forEach(function(w, i){ w.classList.toggle('on', i < n); });
-      }
-      addEventListener('scroll', function(){ if (!pend){ pend = true; requestAnimationFrame(acende); } }, {passive:true});
-      acende();
-    }
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches){
     // FAQ abre e fecha suave
     document.querySelectorAll('.faq-lista details').forEach(function(d){
       var sm = d.querySelector('summary');
