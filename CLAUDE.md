@@ -10,7 +10,7 @@ Um arquivo só: index.html (+ img/). Pagamento: Kiwify.
 - No fim, liste o que mudou e como eu confiro.
 
 ## Atenção
-- Preço (De R$ 97,00 por R$ 47,90, 10x de R$ 5,76) e o link da Kiwify
+- Preço (R$ 47,90, 10x de R$ 5,76) e o link da Kiwify
   aparecem em 5 lugares. Mudou um, mude todos e me mostre a busca.
 - Voz e marketing: skill mari-veras (gancho sem promessa de cura).
 - Meta Pixel ainda não instalado (SEU_PIXEL_ID no topo do index.html).

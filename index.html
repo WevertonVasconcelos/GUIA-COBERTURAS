@@ -73,15 +73,10 @@ section{padding:56px 0}
 /* CTA no meio da página */
 .cta-meio{max-width:440px;margin:44px auto 0;text-align:center}
 .cta-meio .cta-preco{margin-bottom:14px;font-size:14px}
-.cta-meio .cta-preco s{color:var(--texto)}
 .cta-meio .cta-preco b{white-space:nowrap;font:700 22px/1 Oswald,sans-serif;color:var(--carvao);margin-left:6px}
-/* preço com âncora */
-.de{font-size:15px;color:var(--texto)}
-.de s{text-decoration-thickness:1.5px;text-decoration-color:var(--alerta)}
-.tag-promo{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--creme);border:1px solid var(--taupe);font:600 11px/1.4 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ouro-esc)}
 
 /* caminho do paciente */
-.faixa-paciente{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 16px;background:var(--creme);color:var(--carvao);font-size:14px;text-decoration:none}
+.faixa-paciente{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 16px;background:var(--creme);color:var(--carvao);font-size:clamp(12.5px,3.6vw,14px);text-decoration:none}
 .faixa-paciente span{font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--ouro)}
 
 /* topo */
@@ -193,7 +188,6 @@ section{padding:56px 0}
 .caixa li b{color:var(--carvao);font-weight:600}
 .caixa li svg{flex:none;width:18px;height:18px;color:var(--ok);margin-top:3px}
 .caixa .preco{font-size:56px;margin:6px 0 4px}
-.caixa .de{margin-top:4px}
 .caixa .preco-nota{margin-bottom:22px}
 .parcela{margin:2px 0 8px;font-size:15px;color:var(--grafite);text-align:center}
 .parcela b{color:var(--carvao);font-weight:600}
@@ -257,8 +251,8 @@ details.fechando summary::after{rotate:0deg}
 </head>
 <body>
 
-<!-- caminho do paciente: quando houver o número, trocar o href por https://wa.me/55DDDNUMERO (aqui e na última pergunta) -->
-<a class="faixa-paciente" href="https://instagram.com/mariveras.enf" target="_blank" rel="noopener">É paciente ou familiar? <span>Fale com a Mari</span></a>
+<!-- caminho do paciente: WhatsApp do agendamento (o mesmo link está na última pergunta) -->
+<a class="faixa-paciente" href="https://wa.me/5587999995661?text=Ol%C3%A1%2C%20Mari!%20Vim%20pelo%20site%20e%20quero%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">É paciente ou familiar? <span>Agende pelo WhatsApp</span></a>
 
 <header class="topo">
   <div class="wrap">
@@ -282,7 +276,6 @@ details.fechando summary::after{rotate:0deg}
       <p class="sub">Guia de bolso em PDF com <b>29 coberturas</b>, uma por página: o que usar, quando usar e quando não usar.</p>
     </div>
     <div class="hero-cta">
-        <p class="de">De <s>R$ 97,00</s> por</p>
         <div class="preco-linha">
           <span class="preco"><small>R$</small>47,90</span>
           <span class="preco-nota">pagamento único<br>Pix ou cartão</span>
@@ -363,7 +356,7 @@ details.fechando summary::after{rotate:0deg}
       <figure><img src="img/pag-47.jpg" width="702" height="992" alt="Página: sinais de alarme" loading="lazy"><figcaption>Sinais de alarme</figcaption></figure>
     </div>
     <div class="cta-meio">
-      <p class="cta-preco">De <s>R$ 97,00</s> por <b>R$ 47,90</b></p>
+      <p class="cta-preco">Guia completo por <b>R$ 47,90</b></p>
       <a class="btn btn-bloco js-checkout" href="https://pay.kiwify.com.br/6tpHIBF">Quero meu guia <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <ul class="confianca">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Pagamento seguro</li>
@@ -457,8 +450,6 @@ details.fechando summary::after{rotate:0deg}
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span><b>Embasado, não achismo:</b> diretrizes 2023–2026, com a fonte citada em cada página para você justificar a escolha.</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span><b>Seu para sempre:</b> pagamento único, sem mensalidade. Use no celular ou imprima em tamanho de bolso (A6).</span></li>
       </ul>
-      <span class="tag-promo">Preço promocional</span>
-      <p class="de">De <s>R$ 97,00</s> por</p>
       <p class="preco"><small>R$</small>47,90</p>
       <p class="parcela">ou em até <b>10x de R$ 5,76</b> no cartão de crédito</p>
       <p class="preco-nota">pagamento único · Pix ou cartão · você recebe o PDF por e-mail</p>
@@ -488,10 +479,10 @@ details.fechando summary::after{rotate:0deg}
       <details><summary>Serve para técnico de enfermagem?</summary><p>Serve para entender cada produto e reconhecer o que está sendo usado. A indicação e a prescrição da cobertura continuam sendo do enfermeiro, e o técnico executa sob supervisão.</p></details>
       <details><summary>Alguma marca patrocinou o guia?</summary><p>Não. Os nomes comerciais aparecem só como exemplo para você reconhecer o produto. Nenhuma empresa patrocinou o material.</p></details>
       <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia pela Kiwify. Se não fizer sentido para você, pede o reembolso dentro desse prazo.</p></details>
-      <details><summary>Sou paciente ou familiar. O guia é para mim?</summary><p>O guia foi escrito para profissionais. Se você está cuidando de uma ferida, o melhor caminho é <a href="https://instagram.com/mariveras.enf" target="_blank" rel="noopener">falar com a Mari</a> e agendar uma avaliação.</p></details>
+      <details><summary>Sou paciente ou familiar. O guia é para mim?</summary><p>O guia foi escrito para profissionais. Se você está cuidando de uma ferida, o melhor caminho é <a href="https://wa.me/5587999995661?text=Ol%C3%A1%2C%20Mari!%20Vim%20pelo%20site%20e%20quero%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">falar com a Mari pelo WhatsApp</a> e agendar uma avaliação.</p></details>
     </div>
     <div class="cta-meio">
-      <p class="cta-preco">Seu guia está a um clique. De <s>R$ 97,00</s> por <b>R$ 47,90</b></p>
+      <p class="cta-preco">Seu guia está a um clique, por <b>R$ 47,90</b></p>
       <p class="parcela">ou em até <b>10x de R$ 5,76</b> no cartão de crédito</p>
       <a class="btn btn-bloco js-checkout" href="https://pay.kiwify.com.br/6tpHIBF">Quero meu guia <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <ul class="confianca">
